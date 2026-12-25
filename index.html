@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -512,6 +512,536 @@
             siteNav.classList.toggle("nav-scrolled", window.scrollY > 20);
             const scrollMarker = window.scrollY + 160;
             let activeId = "";
+            sections.forEach((section) => {
+                if (scrollMarker >= section.offsetTop) activeId = section.id;
+            });
+            sectionLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+            });
+        };
+
+        window.addEventListener("scroll", updateNavbarState, { passive: true });
+        window.addEventListener("resize", () => {
+            if (window.innerWidth >= 768) closeMobileMenu();
+        });
+        updateNavbarState();
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
+=======
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Raval Sharad, full stack developer focused on Laravel, secure APIs, and modern web applications.">
+    <title>Raval Sharad | Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["Sora", "sans-serif"] },
+                    colors: {
+                        dark: "#07090f",
+                        card: "#101521",
+                        primary: "#3b82f6"
+                    },
+                    boxShadow: {
+                        neon: "0 10px 40px -18px rgba(59,130,246,0.65)"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-1: #05070d;
+            --bg-2: #0a1020;
+        }
+        body {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(59,130,246,0.20), transparent 28%),
+                radial-gradient(circle at 84% 22%, rgba(16,185,129,0.16), transparent 35%),
+                linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 45%, #040507 100%);
+            background-attachment: fixed;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: linear-gradient(180deg, black, transparent 90%);
+        }
+        .text-gradient {
+            background: linear-gradient(130deg, #93c5fd 5%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .panel {
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.11);
+        }
+        .glow-hover {
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+        .glow-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59,130,246,0.5);
+            box-shadow: 0 16px 36px -18px rgba(59,130,246,0.45);
+        }
+        .fade-up {
+            animation: fadeUp .7s ease both;
+        }
+        .nav-frame {
+            background: linear-gradient(180deg, rgba(9,14,25,0.9), rgba(7,11,20,0.78));
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.85);
+            transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+        .nav-scrolled .nav-frame {
+            background: linear-gradient(180deg, rgba(11,17,31,0.95), rgba(8,12,22,0.92));
+            border-color: rgba(59,130,246,0.28);
+            box-shadow: 0 14px 35px -20px rgba(59,130,246,0.45);
+        }
+        .nav-link {
+            position: relative;
+            color: #d1d5db;
+            transition: color .2s ease, background-color .2s ease;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 6px;
+            height: 2px;
+            border-radius: 999px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform .2s ease;
+            background: linear-gradient(90deg, rgba(147,197,253,1), rgba(52,211,153,1));
+        }
+        .nav-link:hover {
+            color: #f9fafb;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+        .nav-link.active {
+            color: #eff6ff;
+            background-color: rgba(59,130,246,0.14);
+        }
+        .mobile-link {
+            border: 1px solid rgba(255,255,255,0.12);
+            background-color: rgba(255,255,255,0.03);
+            transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+        }
+        .mobile-link:hover {
+            border-color: rgba(59,130,246,0.5);
+            background-color: rgba(59,130,246,0.11);
+            color: #e5edff;
+        }
+        .mobile-link.active {
+            border-color: rgba(59,130,246,0.52);
+            background-color: rgba(59,130,246,0.2);
+            color: #e5edff;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-300 antialiased selection:bg-blue-500 selection:text-white">
+
+    <nav id="site-nav" class="fixed top-0 z-50 w-full px-4 pt-4 md:px-6">
+        <div class="nav-frame max-w-7xl mx-auto px-5 py-3 rounded-2xl flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold text-white tracking-tight">
+                Sharad<span class="text-blue-500">.Dev</span>
+            </a>
+
+            <ul class="hidden md:flex items-center gap-2 text-sm font-medium">
+                <li><a href="#about" data-section-link class="nav-link px-4 py-2 rounded-full">About</a></li>
+                <li><a href="#skills" data-section-link class="nav-link px-4 py-2 rounded-full">Skills</a></li>
+                <li><a href="#projects" data-section-link class="nav-link px-4 py-2 rounded-full">Projects</a></li>
+                <li><a href="#education" data-section-link class="nav-link px-4 py-2 rounded-full">Education</a></li>
+                <li>
+                    <a href="#contact" data-section-link class="ml-1 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-500 transition">
+                        Hire Me <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <button id="menu-btn" type="button" aria-label="Toggle menu" class="md:hidden h-10 w-10 rounded-xl border border-white/15 bg-white/5 text-white">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto pt-2">
+            <div class="nav-frame rounded-2xl p-3 space-y-2">
+                <a href="#about" data-section-link class="mobile-link block rounded-xl px-4 py-2">About</a>
+                <a href="#skills" data-section-link class="mobile-link block rounded-xl px-4 py-2">Skills</a>
+                <a href="#projects" data-section-link class="mobile-link block rounded-xl px-4 py-2">Projects</a>
+                <a href="#education" data-section-link class="mobile-link block rounded-xl px-4 py-2">Education</a>
+                <a href="#contact" data-section-link class="block rounded-xl px-4 py-2 bg-blue-600 text-white hover:bg-blue-500 transition">Hire Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center pt-24">
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="grid lg:grid-cols-5 gap-8 items-center">
+                <div class="lg:col-span-3 fade-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-xs tracking-wide font-semibold mb-7">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                        </span>
+                        AVAILABLE FOR FREELANCE & FULL-TIME OPPORTUNITIES
+                    </div>
+
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
+                        Building secure and scalable
+                        <span class="text-gradient">web products</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed mb-10">
+                        I am Raval Sharad, an MCA candidate and full stack developer focused on Laravel-based systems, clean APIs, and reliable business workflows.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="mailto:sharadraval101@gmail.com" class="px-7 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-500 transition shadow-neon">Contact Me</a>
+                        <a href="https://github.com/SHARADRAVAL" target="_blank" class="px-7 py-3 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 transition text-white font-semibold">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/sharad-raval/" target="_blank" class="px-7 py-3 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 transition text-white font-semibold">
+                            <i class="fab fa-linkedin mr-2"></i>LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 fade-up">
+                    <div class="panel rounded-2xl p-6 md:p-7">
+                        <h2 class="text-white text-xl font-bold mb-5">At a Glance</h2>
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1"><i class="fas fa-code-branch"></i></span>
+                                <p>Focused on backend-heavy systems with clean architecture and maintainable code.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-green-400 mt-1"><i class="fas fa-shield-alt"></i></span>
+                                <p>Strong with authentication, role-based access, and secure form/data handling.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-cyan-400 mt-1"><i class="fas fa-server"></i></span>
+                                <p>Builds REST APIs and admin panels that support real operational workflows.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-yellow-400 mt-1"><i class="fas fa-graduation-cap"></i></span>
+                                <p>MCA (Pursuing), LJ University, Ahmedabad.</p>
+                            </div>
+                        </div>
+                        <a href="#projects" class="inline-flex items-center gap-2 mt-6 text-blue-400 hover:text-blue-300 font-medium">
+                            Explore selected work <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-7">
+                <div class="lg:col-span-2 panel rounded-2xl p-7 glow-hover">
+                    <h2 class="text-3xl font-bold text-white mb-5">About Me</h2>
+                    <p class="leading-relaxed text-gray-300 mb-5">
+                        I enjoy solving practical problems through software. My recent work includes appointment systems, event management dashboards, and academic administration tools.
+                    </p>
+                    <p class="leading-relaxed text-gray-300">
+                        I bring a structured approach to every project: requirement clarity, secure implementation, testing, and clean deployment-ready code.
+                    </p>
+                </div>
+                <div class="panel rounded-2xl p-7 glow-hover">
+                    <h3 class="text-xl text-white font-semibold mb-4">Core Strengths</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-400"></i>Laravel backend development</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-400"></i>Relational database design</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-400"></i>RESTful API integration</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-400"></i>Admin panel and workflow UX</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-400"></i>Version control with Git/GitHub</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-3">Technical Stack</h2>
+                <p class="text-gray-400 max-w-2xl">Tools I use to deliver stable products from data model to interface.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-laravel text-red-500 text-2xl"></i>
+                        <h3 class="text-white font-semibold">Laravel</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Routing, middleware, auth, RBAC, and optimized data access patterns.</p>
+                </div>
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-php text-indigo-400 text-2xl"></i>
+                        <h3 class="text-white font-semibold">PHP 8+</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Readable business logic, robust validation flows, and reusable modules.</p>
+                </div>
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-database text-blue-400 text-2xl"></i>
+                        <h3 class="text-white font-semibold">MySQL</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Schema design, relationships, indexes, and query tuning.</p>
+                </div>
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-js text-yellow-400 text-2xl"></i>
+                        <h3 class="text-white font-semibold">JavaScript</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Interactive UI behavior, asynchronous requests, and UX polish.</p>
+                </div>
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-mobile-alt text-cyan-400 text-2xl"></i>
+                        <h3 class="text-white font-semibold">Flutter</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Cross-platform interface prototyping with clean widget structures.</p>
+                </div>
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-bootstrap text-violet-400 text-2xl"></i>
+                        <h3 class="text-white font-semibold">Bootstrap</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Responsive components and fast dashboard-style UI development.</p>
+                </div>
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-git-alt text-orange-500 text-2xl"></i>
+                        <h3 class="text-white font-semibold">Git/GitHub</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Commit discipline, feature branching, and collaboration workflows.</p>
+                </div>
+                <div class="panel rounded-xl p-5 glow-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-server text-emerald-400 text-2xl"></i>
+                        <h3 class="text-white font-semibold">REST APIs</h3>
+                    </div>
+                    <p class="text-sm text-gray-400">Resource modeling, endpoint consistency, and secure integrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 border-t border-white/10 bg-black/25">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-3">Featured Projects</h2>
+                    <p class="text-gray-400 max-w-2xl">Recent projects that highlight backend depth and user-focused implementation.</p>
+                </div>
+                <a href="https://github.com/SHARADRAVAL" target="_blank" class="text-blue-400 hover:text-blue-300 font-medium">See More on GitHub</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <article class="panel rounded-2xl p-7 glow-hover">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="h-12 w-12 rounded-lg bg-blue-500/10 text-blue-400 grid place-content-center">
+                            <i class="fas fa-hospital text-xl"></i>
+                        </div>
+                        <span class="text-xs text-blue-300 border border-blue-400/30 px-3 py-1 rounded-full">Healthcare</span>
+                    </div>
+                    <h3 class="text-2xl text-white font-bold mb-3">Patient Appointment System</h3>
+                    <p class="text-gray-300 mb-5">
+                        Designed role-based modules, conflict-safe scheduling logic, and secure access paths for admin and staff users.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 border border-white/15 rounded-full">Laravel</span>
+                        <span class="px-3 py-1 border border-white/15 rounded-full">RBAC</span>
+                        <span class="px-3 py-1 border border-white/15 rounded-full">MySQL</span>
+                    </div>
+                </article>
+
+                <article class="panel rounded-2xl p-7 glow-hover">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="h-12 w-12 rounded-lg bg-emerald-500/10 text-emerald-400 grid place-content-center">
+                            <i class="fas fa-calendar-check text-xl"></i>
+                        </div>
+                        <span class="text-xs text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">Operations</span>
+                    </div>
+                    <h3 class="text-2xl text-white font-bold mb-3">Event Management Platform</h3>
+                    <p class="text-gray-300 mb-5">
+                        Built event lifecycle management with admin dashboards, streamlined record handling, and user feedback loops.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 border border-white/15 rounded-full">PHP</span>
+                        <span class="px-3 py-1 border border-white/15 rounded-full">AJAX</span>
+                        <span class="px-3 py-1 border border-white/15 rounded-full">SweetAlert</span>
+                    </div>
+                </article>
+
+                <article class="panel rounded-2xl p-7 glow-hover">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="h-12 w-12 rounded-lg bg-cyan-500/10 text-cyan-400 grid place-content-center">
+                            <i class="fas fa-graduation-cap text-xl"></i>
+                        </div>
+                        <span class="text-xs text-cyan-300 border border-cyan-400/30 px-3 py-1 rounded-full">Education</span>
+                    </div>
+                    <h3 class="text-2xl text-white font-bold mb-3">College Management System</h3>
+                    <p class="text-gray-300 mb-5">
+                        Managed student records, attendance, and results using normalized schema design and efficient admin workflows.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 border border-white/15 rounded-full">Core PHP</span>
+                        <span class="px-3 py-1 border border-white/15 rounded-full">Relational DB</span>
+                    </div>
+                </article>
+
+                <article class="panel rounded-2xl p-7 glow-hover">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="h-12 w-12 rounded-lg bg-violet-500/10 text-violet-400 grid place-content-center">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </div>
+                        <span class="text-xs text-violet-300 border border-violet-400/30 px-3 py-1 rounded-full">Mobile UI</span>
+                    </div>
+                    <h3 class="text-2xl text-white font-bold mb-3">WhatsApp Clone (UI)</h3>
+                    <p class="text-gray-300 mb-5">
+                        Developed a feature-oriented Flutter UI clone to practice component reuse and responsive mobile layout behavior.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 border border-white/15 rounded-full">Flutter</span>
+                        <span class="px-3 py-1 border border-white/15 rounded-full">Dart</span>
+                        <span class="px-3 py-1 border border-white/15 rounded-full">UI Systems</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="panel rounded-2xl p-6 glow-hover">
+                    <h3 class="text-white text-xl font-semibold mb-3">Backend Development</h3>
+                    <p class="text-sm text-gray-300">Scalable Laravel applications with authentication, RBAC, and maintainable service layers.</p>
+                </div>
+                <div class="panel rounded-2xl p-6 glow-hover">
+                    <h3 class="text-white text-xl font-semibold mb-3">Admin Dashboards</h3>
+                    <p class="text-sm text-gray-300">Workflow-focused interfaces for operations, reporting, and daily business management.</p>
+                </div>
+                <div class="panel rounded-2xl p-6 glow-hover">
+                    <h3 class="text-white text-xl font-semibold mb-3">API Integration</h3>
+                    <p class="text-sm text-gray-300">Consistent API structures and integrations with validation, error handling, and security best practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-24 border-t border-white/10 bg-black/20">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">Education</h2>
+            <div class="space-y-5">
+                <div class="panel rounded-xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 glow-hover">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Master of Computer Applications</h3>
+                        <p class="text-gray-400">LJ University, Ahmedabad</p>
+                    </div>
+                    <span class="text-sm px-4 py-2 rounded-lg bg-blue-500/10 text-blue-300 font-semibold">Pursuing</span>
+                </div>
+                <div class="panel rounded-xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 glow-hover">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Bachelor of Computer Applications</h3>
+                        <p class="text-gray-400">HNGU, Patan</p>
+                        <p class="text-sm text-gray-500 mt-1">CGPA: 7.25</p>
+                    </div>
+                    <span class="text-sm px-4 py-2 rounded-lg bg-white/10 text-gray-300 font-semibold">Completed in 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 border-t border-white/10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="panel rounded-3xl p-8 md:p-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Let us build something meaningful</h2>
+                <p class="text-gray-300 mb-9 max-w-2xl mx-auto">
+                    If you need a reliable developer for a Laravel project, backend upgrade, or dashboard system, I am ready to contribute.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 mb-7">
+                    <a href="mailto:sharadraval101@gmail.com" class="px-6 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-500 transition font-semibold">
+                        <i class="fas fa-envelope mr-2"></i>Email Me
+                    </a>
+                    <a href="tel:8758443566" class="px-6 py-3 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 transition font-semibold text-white">
+                        <i class="fas fa-phone mr-2"></i>Call
+                    </a>
+                    <a href="https://www.linkedin.com/in/sharad-raval" target="_blank" class="px-6 py-3 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 transition font-semibold text-white">
+                        <i class="fab fa-linkedin mr-2"></i>LinkedIn
+                    </a>
+                    <a href="Sharad_Raval_Resume.pdf" download="Sharad_Raval_Resume.pdf" class="px-6 py-3 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 transition font-semibold text-white">
+                        <i class="fas fa-file-arrow-down mr-2"></i>Resume
+                    </a>
+                </div>
+                <p class="text-sm text-gray-500">Ahmedabad, Gujarat, India</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-white/10 text-center text-gray-500 text-sm">
+        <p>&copy; <span id="year"></span> Raval Sharad. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const menuIcon = menuBtn.querySelector("i");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const siteNav = document.getElementById("site-nav");
+        const sectionLinks = [...document.querySelectorAll("[data-section-link]")];
+        const sections = sectionLinks
+            .map((link) => document.querySelector(link.getAttribute("href")))
+            .filter(Boolean);
+
+        const closeMobileMenu = () => {
+            mobileMenu.classList.add("hidden");
+            menuIcon.classList.remove("fa-xmark");
+            menuIcon.classList.add("fa-bars");
+        };
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+            menuIcon.classList.toggle("fa-bars");
+            menuIcon.classList.toggle("fa-xmark");
+        });
+
+        sectionLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                if (window.innerWidth < 768) closeMobileMenu();
+            });
+        });
+
+        const updateNavbarState = () => {
+            siteNav.classList.toggle("nav-scrolled", window.scrollY > 20);
+            const scrollMarker = window.scrollY + 160;
+            let activeId = sections[0]?.id || "";
             sections.forEach((section) => {
                 if (scrollMarker >= section.offsetTop) activeId = section.id;
             });
